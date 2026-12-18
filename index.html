@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Ορόσημα">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#e4ecf8">
+<title>Ορόσημα ψυχοκινητικής εξέλιξης</title>
+<style>
+  :root { --bg:#eef2f8; --card:#fff; --ink:#1d2330; --mute:#5b6475; --line:#dfe4ec; --acc:#1f5fbf; --warn:#a4461a; --bad:#b3261e; --ok:#2e7d32; --soft:#eef3fb; color-scheme: light; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:linear-gradient(180deg,#e4ecf8 0,#eef2f8 260px); color:var(--ink); }
+  main { max-width:640px; margin:0 auto; padding:12px 14px 40px; }
+  h1 { font-size:1.9rem; font-weight:700; letter-spacing:-.01em; margin:32px 4px 6px; line-height:1.2; display:flex; align-items:center; gap:14px; }
+  h1::before { content:""; width:48px; height:48px; border-radius:12px; background:url(apple-touch-icon.png) center/cover; flex:none; box-shadow:0 2px 6px rgba(20,40,80,.2); }
+  h2 { font-size:1.15rem; margin:0 0 10px; }
+  h3 { font-size:.8rem; margin:16px 0 6px; color:var(--mute); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  .tag { color:var(--mute); font-size:1.05rem; margin:0 4px 28px 66px; }
+  .foot { font-size:.8rem; color:var(--mute); margin:4px 4px 0; }
+  .card { background:var(--card); border-radius:16px; padding:18px 20px; margin-bottom:12px; box-shadow:0 1px 2px rgba(20,40,80,.06), 0 4px 14px rgba(20,40,80,.05); }
+  label { display:block; font-size:.9rem; color:var(--mute); margin:10px 0 4px; font-weight:500; }
+  input, select { width:100%; font-size:1.05rem; padding:10px; border:1px solid #cfd6e1; border-radius:8px; background:#fff; color:var(--ink); min-height:46px; }
+  input:focus, select:focus { outline:2px solid #9dbbe8; border-color:var(--acc); }
+  .row { display:flex; gap:10px; } .row > div { flex:1; min-width:0; }
+  .seg { display:flex; background:#e8edf5; padding:4px; border-radius:10px; gap:4px; }
+  .seg button { flex:1; padding:9px 4px; font-size:.98rem; border:0; border-radius:8px; background:transparent; color:var(--ink); font-weight:500; }
+  .seg button[aria-pressed="true"] { background:#fff; color:var(--acc); font-weight:650; box-shadow:0 1px 3px rgba(20,40,80,.18); }
+  .ages { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 12px; }
+  .ages button { border:0; background:#e8edf5; border-radius:999px; padding:7px 12px; font-size:.92rem; color:var(--ink); }
+  .ages button[aria-pressed="true"] { background:var(--acc); color:#fff; font-weight:600; }
+  details summary { cursor:pointer; color:var(--acc); margin-top:12px; font-weight:600; padding:4px 0; }
+  details.minor summary { font-size:.9rem; font-weight:500; color:var(--mute); }
+  details.minor[open] summary { color:var(--acc); }
+  #out h2 { font-size:1.35rem; color:var(--acc); }
+  .big { font-size:1.5rem; font-weight:700; line-height:1.25; }
+  .s, .note { font-size:.88rem; color:var(--mute); }
+  .warn { color:var(--warn); font-weight:600; } .bad { color:var(--bad); font-weight:600; } .okc { color:var(--ok); font-weight:600; }
+  .err { color:var(--bad); font-weight:600; font-size:.92rem; margin-top:8px; }
+  ul.ms { list-style:none; padding:0; margin:4px 0 0; }
+  ul.ms li { display:flex; gap:10px; align-items:flex-start; padding:7px 8px; border-radius:8px; margin:0 -8px; cursor:pointer; font-size:.98rem; }
+  ul.ms li:hover { background:#f4f7fb; }
+  ul.ms li::before { content:""; flex:none; width:18px; height:18px; margin-top:2px; border:2px solid #b9c3d3; border-radius:5px; background:#fff; }
+  ul.ms li.no { background:#fdf0e9; color:#7a3412; }
+  ul.ms li.no::before { border-color:var(--warn); background:var(--warn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E") center/12px no-repeat; }
+  .dom { display:grid; grid-template-columns:1fr; gap:0 22px; }
+  .sum { margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--soft); font-size:.95rem; }
+  .sum.w { background:#fdf0e9; }
+  ul.rf { padding-left:18px; margin:6px 0 0; font-size:.95rem; } ul.rf li { margin-bottom:6px; }
+  ul.rf li.hit { color:var(--bad); font-weight:600; }
+  ol { padding-left:20px; font-size:.85rem; } ol li { margin-bottom:4px; }
+  a { color:var(--acc); word-break:break-word; }
+  .hidden { display:none; }
+  svg text { font-family:inherit; }
+  @media (min-width: 720px) { .dom { grid-template-columns:1fr 1fr; } }
+  @media (min-width: 960px) {
+    main { max-width:1200px; display:grid; grid-template-columns: 400px minmax(0,1fr); column-gap:24px; align-items:start; }
+    main > h1, main > .tag, main > .foot { grid-column: 1 / -1; }
+    main > form { grid-column:1; grid-row: 3 / span 10; position:sticky; top:16px; }
+    main > section { grid-column:2; }
+  }
+  @media print { body { background:#fff; } form, .ages, details:not([open]) { display:none !important; } main { display:block; max-width:none; } .card { box-shadow:none; border:1px solid #ccc; break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ορόσημα εξέλιξης</h1>
+  <p class="tag">Ψυχοκινητική ανάπτυξη 2 μηνών–5 ετών</p>
+
+  <form class="card" id="f" autocomplete="off" onsubmit="return false">
+    <div class="seg" id="modeSeg">
+      <button type="button" data-v="d" aria-pressed="true">Ημερομηνίες</button>
+      <button type="button" data-v="a" aria-pressed="false">Ηλικία</button>
+    </div>
+    <div id="byDate">
+      <div class="row">
+        <div><label for="dob">Γέννηση</label><input type="text" id="dob" inputmode="numeric" placeholder="ΗΗ/ΜΜ/ΕΕΕΕ" maxlength="10"></div>
+        <div><label for="dov">Εξέταση</label><input type="text" id="dov" inputmode="numeric" placeholder="ΗΗ/ΜΜ/ΕΕΕΕ" maxlength="10"></div>
+      </div>
+    </div>
+    <div id="byAge" class="hidden">
+      <div class="row">
+        <div><label for="ay">Έτη</label><input type="number" id="ay" min="0" max="6" step="1" inputmode="numeric" placeholder="0"></div>
+        <div><label for="am">Μήνες</label><input type="number" id="am" min="0" max="11.9" step="0.5" inputmode="decimal" placeholder="0"></div>
+      </div>
+    </div>
+    <label>Ηλικία κύησης στη γέννηση</label>
+    <div class="row">
+      <div><input type="number" id="gaw" min="22" max="42" step="1" inputmode="numeric" placeholder="εβδομάδες (τελειόμηνο: κενό)" aria-label="Εβδομάδες κύησης"></div>
+      <div style="flex:.6"><input type="number" id="gad" min="0" max="6" step="1" inputmode="numeric" placeholder="ημέρες" aria-label="Ημέρες"></div>
+    </div>
+    <div id="err" class="err"></div>
+    <p class="note" style="margin:12px 0 0">Δεν αποθηκεύεται τίποτα. Οι επιλογές χάνονται με το κλείσιμο της σελίδας.</p>
+  </form>
+
+  <section id="out">
+    <div class="card" id="ageCard">
+      <h2>Ηλικία</h2>
+      <div id="ageTxt" class="s">Συμπλήρωσε ημερομηνίες ή ηλικία, ή διάλεξε ηλικιακή ομάδα παρακάτω.</div>
+    </div>
+
+    <div class="card" id="msCard">
+      <h2 id="msTitle">Ορόσημα</h2>
+      <div class="ages" id="ages"></div>
+      <p class="s" id="msLead" style="margin:0 0 4px"></p>
+      <div id="msBody"></div>
+      <div id="msSum"></div>
+      <details class="minor" id="nextBox"><summary id="nextSum">Επόμενη ηλικία</summary><div id="nextBody"></div></details>
+    </div>
+
+    <div class="card" id="whoCard">
+      <h2>Αδρά κινητικά: παράθυρα WHO</h2>
+      <p class="s" style="margin:0 0 8px">Ηλικία κατάκτησης από το 1ο έως το 99ο εκατοστημόριο σε υγιή παιδιά 5 χωρών.</p>
+      <div id="whoSvg"></div>
+      <div id="whoMsg"></div>
+    </div>
+
+    <div class="card" id="rfCard">
+      <h2>Red flags</h2>
+      <h3>Σε κάθε ηλικία</h3>
+      <ul class="rf">
+        <li><b>Απώλεια δεξιοτήτων</b> που είχαν κατακτηθεί (λόγου, κοινωνικών, κινητικών): άμεση αξιολόγηση.</li>
+        <li><b>Δεσμιδώσεις γλώσσας</b>, απώλεια κινητικών ορόσημων ή <b>CK &gt;3× ΑΦΤ</b>: άμεση νευρολογική εκτίμηση.</li>
+        <li><b>Ανησυχία γονέων</b> ή κλινικού για την ανάπτυξη: σταθμισμένος αναπτυξιακός έλεγχος ή απευθείας παραπομπή, όχι αναμονή.</li>
+        <li>Οποιοδήποτε ορόσημο CDC λείπει: δεν σημαίνει καθυστέρηση, αλλά δεν δικαιολογεί «περιμένουμε να δούμε».</li>
+      </ul>
+      <h3>Κινητικά ανά ηλικία</h3>
+      <ul class="rf" id="rfMotor"></ul>
+      <h3>Σταθμισμένος έλεγχος (AAP)</h3>
+      <ul class="rf" id="rfScreen"></ul>
+    </div>
+
+    <div class="card">
+      <details class="minor"><summary>Μέθοδος</summary>
+        <p class="s">Τα ορόσημα είναι η αναθεωρημένη λίστα του CDC «Learn the Signs. Act Early.» (2022), σε ελληνική απόδοση. Κάθε ορόσημο μπαίνει στην ηλικία όπου το έχει κατακτήσει τουλάχιστον το 75% των παιδιών, άρα η απουσία ενός ορόσημου είναι ήδη ασυνήθιστη και οδηγεί σε σταθμισμένο έλεγχο, όχι σε διάγνωση. Περίπου το 80% των ορόσημων έχει κανονιστικά δεδομένα. Τα κοινωνικά-συναισθηματικά και τα γνωστικά έχουν τα λιγότερα. Οι λίστες δεν επαναλαμβάνονται: ένα ορόσημο εμφανίζεται μόνο στην ηλικία όπου μπαίνει πρώτη φορά, οπότε σε κάθε επίσκεψη ελέγχονται και όσα προηγούνται.</p>
+        <p class="s">Η σελίδα δείχνει την ομάδα της ηλικίας του παιδιού, αφού το παιδί έχει φτάσει σε απόσταση έως 2 εβδομάδων από αυτήν. Για πρόωρα (&lt;37 εβδ.) χρησιμοποιείται η διορθωμένη ηλικία έως τους 24 μήνες χρονολογικής ηλικίας: διορθωμένη = χρονολογική − (40 εβδ. − ηλικία κύησης). Σε πολύ πρόωρα (&lt;32 εβδ.) η τυπική διόρθωση μπορεί να υποεκτιμά την αναμενόμενη ωρίμανση κατά 1–2 μήνες (Goldshtein 2025).</p>
+        <p class="s">Τα παράθυρα WHO προέρχονται από τη μελέτη MGRS (816 παιδιά, Γκάνα, Ινδία, Νορβηγία, Ομάν, ΗΠΑ). Το 4,3% των υγιών παιδιών δεν μπουσούλησε ποτέ με χέρια-γόνατα, άρα η απουσία μπουσουλήματος μόνη της δεν είναι red flag. Τα κινητικά red flags ανά ηλικία είναι από τον αλγόριθμο των Lurio και συν. (2015). Τα ASQ-3 και Denver II δεν περιλαμβάνονται λόγω πνευματικών δικαιωμάτων.</p>
+      </details>
+      <details class="minor"><summary>Βιβλιογραφία</summary>
+        <ol>
+          <li>Zubler JM, Wiggins LD, Macias MM, et al. Evidence-informed milestones for developmental surveillance tools. Pediatrics. 2022;149(3):e2021052138. <a href="https://doi.org/10.1542/peds.2021-052138" rel="noopener">doi:10.1542/peds.2021-052138</a></li>
+          <li>WHO Multicentre Growth Reference Study Group. WHO Motor Development Study: windows of achievement for six gross motor development milestones. Acta Paediatr Suppl. 2006;450:86–95. <a href="https://doi.org/10.1111/j.1651-2227.2006.tb02379.x" rel="noopener">doi:10.1111/j.1651-2227.2006.tb02379.x</a></li>
+          <li>Lurio JG, Peay HL, Mathews KD. Recognition and management of motor delay and muscle weakness in children. Am Fam Physician. 2015;91(1):38–44. PMID 25591199</li>
+          <li>Noritz GH, Murphy NA; Neuromotor Screening Expert Panel. Motor delays: early identification and evaluation. Pediatrics. 2013;131(6):e2016–27. <a href="https://doi.org/10.1542/peds.2013-1056" rel="noopener">doi:10.1542/peds.2013-1056</a></li>
+          <li>Lipkin PH, Macias MM; AAP Council on Children with Disabilities. Promoting optimal development: identifying infants and young children with developmental disorders through developmental surveillance and screening. Pediatrics. 2020;145(1):e20193449. <a href="https://doi.org/10.1542/peds.2019-3449" rel="noopener">doi:10.1542/peds.2019-3449</a></li>
+          <li>Hyman SL, Levy SE, Myers SM; AAP Council on Children with Disabilities. Identification, evaluation, and management of children with autism spectrum disorder. Pediatrics. 2020;145(1):e20193447. <a href="https://doi.org/10.1542/peds.2019-3447" rel="noopener">doi:10.1542/peds.2019-3447</a></li>
+          <li>Engle WA; AAP Committee on Fetus and Newborn. Age terminology during the perinatal period. Pediatrics. 2004;114(5):1362–4. <a href="https://doi.org/10.1542/peds.2004-1915" rel="noopener">doi:10.1542/peds.2004-1915</a></li>
+          <li>Goldshtein I, Amit G, Tsadok MA, et al. Age-corrected development of preterm children: a population-based study. Pediatr Res. 2025;97(3):1001–8. <a href="https://doi.org/10.1038/s41390-024-03449-0" rel="noopener">doi:10.1038/s41390-024-03449-0</a></li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <p class="foot">Μη πιστοποιημένο εργαλείο για υποστήριξη της κλινικής κρίσης. Δεν αντικαθιστά σταθμισμένο αναπτυξιακό έλεγχο. Δεν αποθηκεύει και δεν στέλνει δεδομένα· λειτουργεί και χωρίς σύνδεση. v1.0</p>
+</main>
+<script>
+/* Ορόσημα CDC «Learn the Signs. Act Early.» 2022 (Zubler et al., Pediatrics 2022, Πίνακες 3–6).
+   Ελληνική απόδοση. Ηλικία = μήνες, στην οποία ≥75% των παιδιών έχουν κατακτήσει το ορόσημο.
+   Τομείς: s = κοινωνικά/συναισθηματικά, l = λόγος/επικοινωνία, c = γνωστικά, m = κινητικά */
+const M = {
+ 2: {
+  s: ["Ηρεμεί όταν του μιλάς ή όταν το παίρνεις αγκαλιά", "Κοιτάζει το πρόσωπό σου", "Φαίνεται χαρούμενο όταν σε βλέπει να πλησιάζεις", "Χαμογελά όταν του μιλάς ή του χαμογελάς"],
+  l: ["Βγάζει ήχους εκτός από κλάμα", "Αντιδρά σε δυνατούς ήχους"],
+  c: ["Σε παρακολουθεί με το βλέμμα όταν κινείσαι", "Κοιτάζει ένα παιχνίδι για αρκετά δευτερόλεπτα"],
+  m: ["Σηκώνει το κεφάλι σε πρηνή θέση", "Κινεί και τα δύο χέρια και τα δύο πόδια", "Ανοίγει τις παλάμες για λίγο"]
+ },
+ 4: {
+  s: ["Χαμογελά από μόνο του για να τραβήξει την προσοχή σου", "Γελάει πνιχτά (όχι ακόμη δυνατό γέλιο) όταν προσπαθείς να το κάνεις να γελάσει", "Σε κοιτάζει, κινείται ή βγάζει ήχους για να κερδίσει ή να κρατήσει την προσοχή σου"],
+  l: ["Βγάζει ήχους όπως «ουουου», «αααα» (βαβίζει, cooing)", "Απαντά με ήχους όταν του μιλάς", "Γυρίζει το κεφάλι προς τη φωνή σου"],
+  c: ["Αν πεινάει, ανοίγει το στόμα όταν βλέπει το στήθος ή το μπιμπερό", "Κοιτάζει τα χέρια του με ενδιαφέρον"],
+  m: ["Κρατά σταθερά το κεφάλι χωρίς στήριξη όταν το κρατάς", "Κρατά ένα παιχνίδι όταν του το βάζεις στο χέρι", "Χτυπά με το χέρι παιχνίδια που κρέμονται", "Φέρνει τα χέρια στο στόμα", "Στηρίζεται στους αγκώνες/πήχεις σε πρηνή θέση"]
+ },
+ 6: {
+  s: ["Αναγνωρίζει οικεία πρόσωπα", "Του αρέσει να κοιτάζεται στον καθρέφτη", "Γελάει"],
+  l: ["Ανταλλάσσει ήχους μαζί σου εναλλάξ", "Κάνει «πρρρ» με τη γλώσσα έξω (raspberries)", "Βγάζει τσιριχτές φωνούλες"],
+  c: ["Βάζει πράγματα στο στόμα για να τα εξερευνήσει", "Απλώνει το χέρι για να πιάσει ένα παιχνίδι που θέλει", "Κλείνει τα χείλη για να δείξει ότι δεν θέλει άλλο φαγητό"],
+  m: ["Γυρίζει από μπρούμυτα σε ανάσκελα", "Σπρώχνει με τεντωμένα χέρια σε πρηνή θέση", "Στηρίζεται στα χέρια όταν κάθεται"]
+ },
+ 9: {
+  s: ["Είναι ντροπαλό, κολλημένο ή φοβισμένο με αγνώστους", "Δείχνει διάφορες εκφράσεις προσώπου (χαρά, λύπη, θυμό, έκπληξη)", "Κοιτάζει όταν το φωνάζεις με το όνομά του", "Αντιδρά όταν φεύγεις (κοιτάζει, απλώνει τα χέρια ή κλαίει)", "Χαμογελά ή γελάει στο «κού-κου»"],
+  l: ["Βγάζει διαφορετικές συλλαβές, π.χ. «μαμαμαμα», «μπαμπαμπα»", "Σηκώνει τα χέρια για να το πάρεις αγκαλιά"],
+  c: ["Ψάχνει αντικείμενα που έπεσαν και χάθηκαν από το οπτικό του πεδίο (κουτάλι, παιχνίδι)", "Χτυπά δύο αντικείμενα μεταξύ τους"],
+  m: ["Έρχεται μόνο του σε καθιστή θέση", "Κάθεται χωρίς στήριξη", "Τραβά («τσουγκρανίζει») το φαγητό προς το μέρος του με τα δάχτυλα", "Περνά αντικείμενα από το ένα χέρι στο άλλο"]
+ },
+ 12: {
+  s: ["Παίζει παιχνίδια μαζί σου, π.χ. «παλαμάκια»"],
+  l: ["Κάνει «γεια» με το χέρι (bye-bye)", "Λέει «μαμά», «μπαμπά» ή άλλο ειδικό όνομα για γονιό", "Καταλαβαίνει το «όχι» (σταματά, έστω για λίγο, όταν το λες)"],
+  c: ["Βάζει κάτι μέσα σε δοχείο, π.χ. τουβλάκι σε ποτήρι", "Ψάχνει πράγματα που σε είδε να κρύβεις, π.χ. παιχνίδι κάτω από κουβέρτα"],
+  m: ["Σηκώνεται όρθιο κρατώντας κάτι", "Περπατά κρατώντας τα έπιπλα", "Πίνει από ποτήρι χωρίς καπάκι όταν το κρατάς εσύ", "Πιάνει μικρά πράγματα ανάμεσα σε αντίχειρα και δείκτη (λαβίδα), π.χ. μικρά κομμάτια φαγητού"]
+ },
+ 15: {
+  s: ["Μιμείται άλλα παιδιά στο παιχνίδι, π.χ. βγάζει παιχνίδια από κουτί όταν το κάνει άλλο παιδί", "Σου δείχνει ένα αντικείμενο που του αρέσει", "Χτυπά παλαμάκια όταν ενθουσιάζεται", "Αγκαλιάζει κούκλα ή λούτρινο", "Σου δείχνει τρυφερότητα (αγκαλιές, χάδια, φιλιά)"],
+  l: ["Προσπαθεί να πει 1–2 λέξεις εκτός από «μαμά/μπαμπά», π.χ. «μπα» για μπάλα", "Κοιτάζει ένα οικείο αντικείμενο όταν το ονομάζεις", "Ακολουθεί οδηγίες με χειρονομία και λόγια, π.χ. σου δίνει το παιχνίδι όταν απλώνεις το χέρι και λες «δώσ' το μου»", "Δείχνει με το δάχτυλο για να ζητήσει κάτι ή για βοήθεια"],
+  c: ["Προσπαθεί να χρησιμοποιήσει πράγματα με τον σωστό τρόπο (τηλέφωνο, ποτήρι, βιβλίο)", "Βάζει τουλάχιστον 2 μικρά αντικείμενα το ένα πάνω στο άλλο (π.χ. τουβλάκια)"],
+  m: ["Κάνει μερικά βήματα μόνο του", "Τρώει μόνο του κάποιες τροφές με τα δάχτυλα"]
+ },
+ 18: {
+  s: ["Απομακρύνεται από σένα αλλά κοιτάζει να βεβαιωθεί ότι είσαι κοντά", "Δείχνει με το δάχτυλο για να σου δείξει κάτι ενδιαφέρον", "Απλώνει τα χέρια για να του τα πλύνεις", "Κοιτάζει μερικές σελίδες βιβλίου μαζί σου", "Βοηθά στο ντύσιμο περνώντας το χέρι στο μανίκι ή σηκώνοντας το πόδι"],
+  l: ["Προσπαθεί να πει ≥3 λέξεις εκτός από «μαμά/μπαμπά»", "Ακολουθεί εντολή ενός βήματος χωρίς χειρονομία, π.χ. «δώσ' το μου»"],
+  c: ["Σε μιμείται στις δουλειές του σπιτιού, π.χ. σκούπισμα", "Παίζει με απλό τρόπο με παιχνίδια, π.χ. σπρώχνει ένα αυτοκινητάκι"],
+  m: ["Περπατά χωρίς να κρατιέται από κάτι ή κάποιον", "Μουτζουρώνει", "Πίνει από ποτήρι χωρίς καπάκι, με κάποιο χύσιμο", "Τρώει μόνο του με τα δάχτυλα", "Προσπαθεί να χρησιμοποιήσει κουτάλι", "Ανεβαίνει και κατεβαίνει από καναπέ ή καρέκλα χωρίς βοήθεια"]
+ },
+ 24: {
+  s: ["Προσέχει όταν άλλοι πονούν ή στενοχωριούνται (σταματά, φαίνεται λυπημένο όταν κάποιος κλαίει)", "Κοιτάζει το πρόσωπό σου για να δει πώς να αντιδράσει σε κάτι καινούργιο"],
+  l: ["Δείχνει πράγματα σε βιβλίο όταν ρωτάς, π.χ. «πού είναι το αρκουδάκι;»", "Λέει τουλάχιστον 2 λέξεις μαζί, π.χ. «κι άλλο γάλα»", "Δείχνει τουλάχιστον 2 μέρη του σώματος όταν του ζητάς", "Χρησιμοποιεί κι άλλες χειρονομίες εκτός από χαιρετισμό και δείξιμο (στέλνει φιλί, γνέφει «ναι»)"],
+  c: ["Κρατά κάτι με το ένα χέρι ενώ χρησιμοποιεί το άλλο, π.χ. κρατά δοχείο και βγάζει το καπάκι", "Προσπαθεί να χειριστεί διακόπτες, πόμολα ή κουμπιά σε παιχνίδι", "Παίζει με >1 παιχνίδι ταυτόχρονα, π.χ. βάζει ψεύτικο φαγητό σε πιατάκι"],
+  m: ["Κλωτσά μπάλα", "Τρέχει", "Ανεβαίνει (περπατώντας, όχι σκαρφαλώνοντας) λίγα σκαλιά, με ή χωρίς βοήθεια", "Τρώει με κουτάλι"]
+ },
+ 30: {
+  s: ["Παίζει δίπλα σε άλλα παιδιά και μερικές φορές μαζί τους", "Σου δείχνει τι μπορεί να κάνει λέγοντας «κοίτα με!»", "Ακολουθεί απλές ρουτίνες όταν του το λες, π.χ. μαζεύει παιχνίδια στο «ώρα για τακτοποίηση»"],
+  l: ["Λέει περίπου 50 λέξεις", "Λέει ≥2 λέξεις μαζί με ένα ρήμα, π.χ. «σκυλάκι τρέχει»", "Ονομάζει πράγματα σε βιβλίο όταν δείχνεις και ρωτάς «τι είναι αυτό;»", "Λέει λέξεις όπως «εγώ», «εμένα», «εμείς»"],
+  c: ["Χρησιμοποιεί αντικείμενα για να προσποιηθεί, π.χ. «ταΐζει» την κούκλα με ένα τουβλάκι", "Δείχνει απλή επίλυση προβλημάτων, π.χ. ανεβαίνει σε σκαμπό για να φτάσει κάτι", "Ακολουθεί εντολές 2 βημάτων, π.χ. «άφησε το παιχνίδι και κλείσε την πόρτα»", "Δείχνει ότι ξέρει τουλάχιστον 1 χρώμα, π.χ. δείχνει το κόκκινο όταν ρωτάς"],
+  m: ["Στρίβει πράγματα με τα χέρια, π.χ. πόμολα ή καπάκια", "Βγάζει μόνο του κάποια ρούχα (φαρδύ παντελόνι, ανοιχτό μπουφάν)", "Πηδά με τα δύο πόδια από το έδαφος", "Γυρίζει τις σελίδες βιβλίου μία-μία όταν του διαβάζεις"]
+ },
+ 36: {
+  s: ["Ηρεμεί μέσα σε 10 λεπτά αφού φύγεις, π.χ. στον παιδικό σταθμό", "Προσέχει άλλα παιδιά και πηγαίνει να παίξει μαζί τους"],
+  l: ["Συζητά μαζί σου με τουλάχιστον 2 εναλλαγές (ερώτηση–απάντηση)", "Κάνει ερωτήσεις «ποιος, τι, πού, γιατί», π.χ. «πού είναι η μαμά;»", "Λέει τι συμβαίνει σε μια εικόνα όταν ρωτάς (τρέχει, τρώει, παίζει)", "Λέει το μικρό του όνομα όταν ρωτάς", "Μιλά αρκετά καθαρά ώστε να το καταλαβαίνουν οι άλλοι, τις περισσότερες φορές"],
+  c: ["Σχεδιάζει κύκλο όταν του δείξεις πώς", "Αποφεύγει να αγγίξει καυτά αντικείμενα όταν το προειδοποιείς"],
+  m: ["Περνά κομμάτια σε κορδόνι, π.χ. μεγάλες χάντρες ή μακαρόνια", "Φορά μόνο του κάποια ρούχα (φαρδύ παντελόνι, μπουφάν)", "Τρώει με πιρούνι"]
+ },
+ 48: {
+  s: ["Προσποιείται ότι είναι κάτι άλλο στο παιχνίδι (δάσκαλος, ήρωας, σκύλος)", "Ζητά να πάει να παίξει με παιδιά αν δεν υπάρχουν γύρω του", "Παρηγορεί όποιον πονά ή είναι λυπημένος, π.χ. αγκαλιάζει φίλο που κλαίει", "Αποφεύγει κινδύνους, π.χ. δεν πηδά από μεγάλα ύψη στην παιδική χαρά", "Του αρέσει να είναι «βοηθός»", "Αλλάζει συμπεριφορά ανάλογα με τον χώρο (ναός, βιβλιοθήκη, παιδική χαρά)"],
+  l: ["Λέει προτάσεις με ≥4 λέξεις", "Λέει λίγα λόγια από τραγούδι, ιστορία ή ποιηματάκι", "Μιλά για τουλάχιστον 1 πράγμα που έγινε μέσα στη μέρα του", "Απαντά σε απλές ερωτήσεις, π.χ. «σε τι χρησιμεύει το παλτό;»"],
+  c: ["Ονομάζει μερικά χρώματα", "Λέει τι ακολουθεί σε μια γνωστή ιστορία", "Ζωγραφίζει άνθρωπο με ≥3 μέρη σώματος"],
+  m: ["Πιάνει μεγάλη μπάλα τις περισσότερες φορές", "Σερβίρει μόνο του φαγητό ή βάζει νερό, με επίβλεψη", "Ξεκουμπώνει μερικά κουμπιά", "Κρατά το μολύβι ανάμεσα σε δάχτυλα και αντίχειρα (όχι σε γροθιά)"]
+ },
+ 60: {
+  s: ["Ακολουθεί κανόνες ή περιμένει τη σειρά του σε παιχνίδια με άλλα παιδιά", "Τραγουδά, χορεύει ή παίζει θέατρο για σένα", "Κάνει απλές δουλειές στο σπίτι, π.χ. ταιριάζει κάλτσες ή μαζεύει το τραπέζι"],
+  l: ["Λέει ιστορία που άκουσε ή επινόησε με τουλάχιστον 2 γεγονότα", "Απαντά σε απλές ερωτήσεις για ένα βιβλίο ή μια ιστορία που του διάβασες", "Κρατά μια συζήτηση με >3 εναλλαγές", "Χρησιμοποιεί ή αναγνωρίζει απλές ομοιοκαταληξίες (μπάλα–γάλα)"],
+  c: ["Μετρά έως το 10", "Ονομάζει μερικούς αριθμούς από 1 έως 5 όταν τους δείχνεις", "Χρησιμοποιεί λέξεις χρόνου (χθες, αύριο, πρωί, βράδυ)", "Προσέχει 5–10 λεπτά σε δραστηριότητες, π.χ. ιστορία, χειροτεχνία (όχι οθόνες)", "Γράφει μερικά γράμματα του ονόματός του", "Ονομάζει μερικά γράμματα όταν τα δείχνεις"],
+  m: ["Κουμπώνει μερικά κουμπιά", "Χοροπηδά στο ένα πόδι"]
+ }
+};
+/* WHO MGRS 2006: παράθυρα επίτευξης 1ο–99ο εκατοστημόριο (μήνες) */
+const W = [
+ ["Κάθεται χωρίς στήριξη", 3.8, 9.2],
+ ["Στέκεται με βοήθεια", 4.8, 11.4],
+ ["Μπουσουλά (χέρια–γόνατα)", 5.2, 13.5],
+ ["Περπατά με βοήθεια", 5.9, 13.7],
+ ["Στέκεται μόνο του", 6.9, 16.9],
+ ["Περπατά μόνο του", 8.2, 17.6]
+];
+const $ = id => document.getElementById(id);
+const BANDS = [2, 4, 6, 9, 12, 15, 18, 24, 30, 36, 48, 60];
+const DOM = [["s", "Κοινωνικά / συναισθηματικά"], ["l", "Λόγος / επικοινωνία"], ["c", "Γνωστικά (μάθηση, επίλυση προβλημάτων)"], ["m", "Κινητικά (αδρά και λεπτά)"]];
+const MO = 30.4375;
+let mode = "d", band = null, auto = true, ageMo = null;
+const no = new Set(); /* σημάδια «όχι ακόμη»: μόνο στη μνήμη */
+
+function bandName(b) { return b < 24 ? b + " μηνών" : b === 24 ? "2 ετών" : b === 30 ? "30 μηνών" : (b / 12) + " ετών"; }
+function bandShort(b) { return b < 24 || b === 30 ? b + " μ." : (b / 12) + " ε."; }
+function pad(n) { return String(n).padStart(2, "0"); }
+function fmt(d) { return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear(); }
+function parse(s) {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s.trim()); if (!m) return null;
+  const d = new Date(+m[3], +m[2] - 1, +m[1]);
+  return d.getDate() === +m[1] && d.getMonth() === +m[2] - 1 ? d : null;
+}
+function autoSlash(e) {
+  const el = e.target; if (e.inputType && e.inputType.startsWith("delete")) return;
+  let v = el.value.replace(/[^\d]/g, "").slice(0, 8);
+  if (v.length > 4) v = v.slice(0, 2) + "/" + v.slice(2, 4) + "/" + v.slice(4); else if (v.length > 2) v = v.slice(0, 2) + "/" + v.slice(2);
+  el.value = v;
+}
+function ageTxt(mo) {
+  const days = Math.round(mo * MO);
+  if (mo < 1) return days + " ημερών";
+  if (mo < 24) { const m = Math.floor(mo), d = Math.round((mo - m) * MO); return m + (m === 1 ? " μηνός" : " μηνών") + (d ? " και " + d + " ημ." : ""); }
+  const y = Math.floor(mo / 12), m = Math.floor(mo - y * 12); return y + (y === 1 ? " έτους" : " ετών") + (m ? " και " + m + " μηνών" : "");
+}
+
+function compute() {
+  $("err").textContent = "";
+  let chrono = null;
+  if (mode === "d") {
+    const a = $("dob").value.trim(), b = $("dov").value.trim();
+    if (a.length === 10 || b.length === 10) {
+      const d1 = parse(a), d2 = parse(b);
+      if (a.length === 10 && !d1) $("err").textContent = "Μη έγκυρη ημερομηνία γέννησης (ΗΗ/ΜΜ/ΕΕΕΕ).";
+      else if (b.length === 10 && !d2) $("err").textContent = "Μη έγκυρη ημερομηνία εξέτασης (ΗΗ/ΜΜ/ΕΕΕΕ).";
+      else if (d1 && d2) {
+        const days = Math.round((d2 - d1) / 864e5);
+        if (days < 0) $("err").textContent = "Η εξέταση είναι πριν από τη γέννηση.";
+        else chrono = days / MO;
+      }
+    }
+  } else {
+    const y = parseFloat($("ay").value) || 0, m = parseFloat($("am").value) || 0;
+    if ($("ay").value !== "" || $("am").value !== "") chrono = y * 12 + m;
+  }
+  const gw = parseInt($("gaw").value, 10), gd = parseInt($("gad").value, 10) || 0;
+  let ga = null;
+  if (!isNaN(gw)) { if (gw < 22 || gw > 42) $("err").textContent = "Ηλικία κύησης 22–42 εβδομάδες."; else ga = gw + gd / 7; }
+
+  let use = chrono, html = "";
+  if (chrono !== null) {
+    html = '<div class="big">' + ageTxt(chrono) + '</div><div class="s">χρονολογική ηλικία</div>';
+    if (ga !== null && ga < 37) {
+      const corr = chrono - (40 - ga) * 7 / MO;
+      if (chrono >= 24) html += '<p class="s" style="margin:10px 0 0">Πρόωρο ' + gw + (gd ? "+" + gd : "") + ' εβδ.: μετά τους 24 μήνες χρησιμοποιείται η χρονολογική ηλικία.</p>';
+      else if (corr < 0) { html += '<p class="warn" style="margin:10px 0 0">Δεν έχει φτάσει ακόμη την αναμενόμενη ημερομηνία τοκετού (μετεμμηνορρυσιακή ηλικία &lt;40 εβδ.).</p>'; use = null; }
+      else {
+        use = corr;
+        html = '<div class="big">' + ageTxt(corr) + '</div><div class="s">διορθωμένη ηλικία (χρονολογική ' + ageTxt(chrono) + ', κύηση ' + gw + (gd ? "+" + gd : "") + ' εβδ.)</div>';
+        if (ga < 32) html += '<p class="note" style="margin:8px 0 0">Σε πολύ πρόωρα η τυπική διόρθωση μπορεί να υποεκτιμά την ωρίμανση κατά 1–2 μήνες.</p>';
+      }
+    }
+    if (chrono > 72) html += '<p class="warn" style="margin:10px 0 0">Τα ορόσημα CDC φτάνουν έως τα 5 έτη. Για μεγαλύτερα παιδιά θα προστεθεί ενότητα σε επόμενη έκδοση.</p>';
+  }
+  ageMo = use;
+  $("ageTxt").innerHTML = html || "Συμπλήρωσε ημερομηνίες ή ηλικία, ή διάλεξε ηλικιακή ομάδα παρακάτω.";
+  $("ageTxt").className = html ? "" : "s";
+  if (auto && ageMo !== null) {
+    let b = BANDS[0];
+    for (const x of BANDS) if (ageMo >= x - 0.5) b = x;
+    band = b;
+  }
+  render();
+}
+
+function list(b, interactive) {
+  return '<div class="dom">' + DOM.map(([k, name]) => {
+    const items = M[b][k]; if (!items.length) return "";
+    return '<div><h3>' + name + '</h3><ul class="ms">' + items.map((t, i) => {
+      const id = b + k + i;
+      return '<li' + (interactive ? ' data-id="' + id + '" role="checkbox" tabindex="0" aria-checked="' + no.has(id) + '"' : "") + (no.has(id) ? ' class="no"' : "") + '>' + t + '</li>';
+    }).join("") + '</ul></div>';
+  }).join("") + '</div>';
+}
+
+function render() {
+  $("ages").innerHTML = BANDS.map(b => '<button type="button" data-b="' + b + '" aria-pressed="' + (b === band) + '">' + bandShort(b) + '</button>').join("");
+  if (band === null) {
+    $("msTitle").textContent = "Ορόσημα"; $("msLead").textContent = "Διάλεξε ηλικία."; $("msBody").innerHTML = ""; $("msSum").innerHTML = ""; $("nextBox").classList.add("hidden");
+  } else {
+    $("msTitle").textContent = "Ορόσημα " + bandName(band);
+    const early = ageMo !== null && ageMo < band - 0.5;
+    $("msLead").innerHTML = (early ? '<span class="warn">Το παιδί δεν έχει φτάσει ακόμη αυτή την ηλικία.</span> ' : "") + "Τα κατακτά ≥75% των παιδιών. Πάτησε όσα <b>δεν</b> κάνει ακόμη.";
+    $("msBody").innerHTML = list(band, true);
+    const tot = DOM.reduce((s, [k]) => s + M[band][k].length, 0);
+    const miss = [...no].filter(id => parseInt(id, 10) === band).length;
+    $("msSum").innerHTML = miss
+      ? '<div class="sum w"><b>' + miss + ' από ' + tot + '</b> ορόσημα δεν έχουν κατακτηθεί. Προτείνεται σταθμισμένος αναπτυξιακός έλεγχος και έλεγχος των ορόσημων των προηγούμενων ηλικιών.</div>'
+      : '<div class="sum">' + tot + ' ορόσημα σε αυτή την ηλικία.</div>';
+    const i = BANDS.indexOf(band), nx = BANDS[i + 1];
+    if (nx) { $("nextBox").classList.remove("hidden"); $("nextSum").textContent = "Επόμενη ηλικία: " + bandName(nx); $("nextBody").innerHTML = list(nx, false); }
+    else $("nextBox").classList.add("hidden");
+  }
+  renderWho(); renderRf();
+}
+
+function renderWho() {
+  const a = ageMo, show = a === null || a <= 24;
+  $("whoCard").classList.toggle("hidden", !show); if (!show) return;
+  const X0 = 3, X1 = 18, L = 170, R = 16, w = 640, rowH = 34, top = 8, h = top + W.length * rowH + 30;
+  const x = v => L + (Math.min(Math.max(v, X0), X1) - X0) / (X1 - X0) * (w - L - R);
+  let s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="Παράθυρα WHO">';
+  for (let t = X0; t <= X1; t += 3) s += '<line x1="' + x(t) + '" x2="' + x(t) + '" y1="' + top + '" y2="' + (h - 24) + '" stroke="#e6eaf0"/><text x="' + x(t) + '" y="' + (h - 6) + '" font-size="15" text-anchor="middle" fill="#5b6475">' + t + '</text>';
+  const late = [];
+  W.forEach(([n, p1, p99], i) => {
+    const y = top + i * rowH, over = a !== null && a > p99;
+    if (over) late.push(n);
+    s += '<text x="0" y="' + (y + 21) + '" font-size="15" fill="' + (over ? "#a4461a" : "#1d2330") + '"' + (over ? ' font-weight="600"' : "") + '>' + n + '</text>';
+    s += '<rect x="' + x(p1) + '" y="' + (y + 7) + '" width="' + (x(p99) - x(p1)) + '" height="20" rx="6" fill="' + (over ? "#f6d6c4" : "#cfe0f7") + '"/>';
+    s += '<text x="' + (x(p1) + 6) + '" y="' + (y + 22) + '" font-size="13" fill="#1d2330">' + String(p1).replace(".", ",") + '</text><text x="' + (x(p99) - 6) + '" y="' + (y + 22) + '" font-size="13" text-anchor="end" fill="#1d2330">' + String(p99).replace(".", ",") + '</text>';
+  });
+  if (a !== null && a >= X0 && a <= X1) s += '<line x1="' + x(a) + '" x2="' + x(a) + '" y1="' + (top - 4) + '" y2="' + (h - 24) + '" stroke="#1f5fbf" stroke-width="2.5"/>';
+  s += '</svg>';
+  $("whoSvg").innerHTML = s + '<p class="note" style="margin:2px 0 0">Άξονας: μήνες' + (a !== null ? '. Μπλε γραμμή: η ηλικία του παιδιού' : "") + '.</p>';
+  $("whoMsg").innerHTML = late.length
+    ? '<div class="sum w">Η ηλικία ξεπερνά το 99ο εκατοστημόριο για: <b>' + late.join(", ") + '</b>. Αν δεν ' + (late.length === 1 ? "το" : "τα") + ' κάνει, χρειάζεται αξιολόγηση' + (late.length === 1 && late[0].startsWith("Μπουσουλά") ? " (μόνο του το μπουσούλημα δεν αρκεί: 4,3% δεν μπουσουλούν ποτέ)" : "") + '.</div>'
+    : "";
+}
+
+function renderRf() {
+  const a = ageMo;
+  const mot = [
+    [4, "4 μηνών: υστέρηση κεφαλής στην έλξη σε καθιστή θέση. Έλεγχος λοιπών ορόσημων, πρώιμη παρέμβαση, επανεκτίμηση σε 1 μήνα· αν επιμένει, CK και παιδονευρολόγος."],
+    [7, "7 μηνών: δεν κάθεται ανεξάρτητα (ή 9 μηνών: δεν έρχεται μόνο του σε καθιστή). CK, πρώιμη παρέμβαση, επανεκτίμηση σε 1 μήνα· αν επιμένει, παιδονευρολόγος."],
+    [15, "15 μηνών: δεν περπατά. Πρώιμη παρέμβαση ή φυσικοθεραπεία, επανεκτίμηση σε 3 μήνες."],
+    [18, "18 μηνών: δεν περπατά καλά ή υπάρχει υποστροφή. CK και παιδονευρολόγος."],
+    [18, "18 και 24 μηνών: ρώτα για τρέξιμο· σε μεγαλύτερα, για πτώσεις και δυσκολία στο περπάτημα."]
+  ];
+  const cur = v => a !== null && a >= v - 0.5 && a < v + 6;
+  $("rfMotor").innerHTML = mot.map(([v, t]) => '<li' + (cur(v) ? ' class="hit"' : "") + '>' + t + '</li>').join("");
+  const scr = [
+    [9, "9, 18 και 30 μηνών: γενικός αναπτυξιακός έλεγχος με σταθμισμένο εργαλείο."],
+    [18, "18 και 24 μηνών: έλεγχος για διαταραχή αυτιστικού φάσματος."],
+    [48, "48 μηνών: και κινητικός έλεγχος (εκτός από 9, 18, 30)· στα 4–5 έτη ιδιαίτερη προσοχή πριν το σχολείο."]
+  ];
+  $("rfScreen").innerHTML = scr.map(([v, t], i) => {
+    const hit = a !== null && (i === 0 ? [9, 18, 30] : i === 1 ? [18, 24] : [48, 60]).some(t2 => Math.abs(a - t2) <= 1.5);
+    return '<li' + (hit ? ' class="hit"' : "") + '>' + t + '</li>';
+  }).join("");
+}
+
+/* συμβάντα */
+$("modeSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  mode = b.dataset.v;
+  [...$("modeSeg").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("byDate").classList.toggle("hidden", mode !== "d"); $("byAge").classList.toggle("hidden", mode !== "a");
+  auto = true; compute();
+});
+["dob", "dov"].forEach(id => $(id).addEventListener("input", e => { autoSlash(e); auto = true; compute(); }));
+["ay", "am", "gaw", "gad"].forEach(id => $(id).addEventListener("input", () => { auto = true; compute(); }));
+$("ages").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; band = +b.dataset.b; auto = false; render(); });
+function toggle(li) { const id = li.dataset.id; if (!id) return; no.has(id) ? no.delete(id) : no.add(id); render(); }
+$("msBody").addEventListener("click", e => { const li = e.target.closest("li[data-id]"); if (li) toggle(li); });
+$("msBody").addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { const li = e.target.closest("li[data-id]"); if (li) { e.preventDefault(); toggle(li); } } });
+
+$("dov").value = fmt(new Date());
+compute();
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body></html>
