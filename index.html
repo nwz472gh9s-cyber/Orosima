@@ -39,7 +39,7 @@
   details summary { cursor:pointer; color:var(--acc); margin-top:12px; font-weight:600; padding:4px 0; }
   details.minor summary { font-size:.9rem; font-weight:500; color:var(--mute); }
   details.minor[open] summary { color:var(--acc); }
-  #out h2 { font-size:1.35rem; color:var(--acc); }
+  .card h2 { font-size:1.35rem; color:var(--acc); }
   .big { font-size:1.5rem; font-weight:700; line-height:1.25; }
   .s, .note { font-size:.88rem; color:var(--mute); }
   .warn { color:var(--warn); font-weight:600; } .bad { color:var(--bad); font-weight:600; } .okc { color:var(--ok); font-weight:600; }
@@ -60,11 +60,13 @@
   .hidden { display:none; }
   svg text { font-family:inherit; }
   @media (min-width: 720px) { .dom { grid-template-columns:1fr 1fr; } }
+  .colL, .colR { display:contents; }
+  main { display:flex; flex-direction:column; }
+  main > * { order:0; } .o1{order:1} .o2{order:2} .o3{order:3} .o4{order:4} .o5{order:5} .o6{order:6} main > .foot { order:9; }
   @media (min-width: 960px) {
-    main { max-width:1200px; display:grid; grid-template-columns: 400px minmax(0,1fr); column-gap:24px; align-items:start; }
+    main { max-width:1500px; display:grid; grid-template-columns: minmax(380px, 5fr) 7fr; column-gap:24px; align-items:start; }
     main > h1, main > .tag, main > .foot { grid-column: 1 / -1; }
-    main > form { grid-column:1; grid-row: 3 / span 10; position:sticky; top:16px; }
-    main > section { grid-column:2; }
+    .colL { display:block; grid-column:1; } .colR { display:block; grid-column:2; }
   }
   @media print { body { background:#fff; } form, .ages, details:not([open]) { display:none !important; } main { display:block; max-width:none; } .card { box-shadow:none; border:1px solid #ccc; break-inside:avoid; } }
 </style>
@@ -74,7 +76,8 @@
   <h1>Ορόσημα εξέλιξης</h1>
   <p class="tag">Ψυχοκινητική ανάπτυξη 2 μηνών–5 ετών</p>
 
-  <form class="card" id="f" autocomplete="off" onsubmit="return false">
+  <div class="colL">
+  <form class="card o1" id="f" autocomplete="off" onsubmit="return false">
     <div class="seg" id="modeSeg">
       <button type="button" data-v="d" aria-pressed="true">Ημερομηνίες</button>
       <button type="button" data-v="a" aria-pressed="false">Ηλικία</button>
@@ -100,29 +103,12 @@
     <p class="note" style="margin:12px 0 0">Δεν αποθηκεύεται τίποτα. Οι επιλογές χάνονται με το κλείσιμο της σελίδας.</p>
   </form>
 
-  <section id="out">
-    <div class="card" id="ageCard">
+    <div class="card o2" id="ageCard">
       <h2>Ηλικία</h2>
       <div id="ageTxt" class="s">Συμπλήρωσε ημερομηνίες ή ηλικία, ή διάλεξε ηλικιακή ομάδα παρακάτω.</div>
     </div>
 
-    <div class="card" id="msCard">
-      <h2 id="msTitle">Ορόσημα</h2>
-      <div class="ages" id="ages"></div>
-      <p class="s" id="msLead" style="margin:0 0 4px"></p>
-      <div id="msBody"></div>
-      <div id="msSum"></div>
-      <details class="minor" id="nextBox"><summary id="nextSum">Επόμενη ηλικία</summary><div id="nextBody"></div></details>
-    </div>
-
-    <div class="card" id="whoCard">
-      <h2>Αδρά κινητικά: παράθυρα WHO</h2>
-      <p class="s" style="margin:0 0 8px">Ηλικία κατάκτησης από το 1ο έως το 99ο εκατοστημόριο σε υγιή παιδιά 5 χωρών.</p>
-      <div id="whoSvg"></div>
-      <div id="whoMsg"></div>
-    </div>
-
-    <div class="card" id="rfCard">
+    <div class="card o5" id="rfCard">
       <h2>Red flags</h2>
       <h3>Σε κάθε ηλικία</h3>
       <ul class="rf">
@@ -137,7 +123,25 @@
       <ul class="rf" id="rfScreen"></ul>
     </div>
 
-    <div class="card">
+  </div>
+  <section id="out" class="colR">
+    <div class="card o3" id="msCard">
+      <h2 id="msTitle">Ορόσημα</h2>
+      <div class="ages" id="ages"></div>
+      <p class="s" id="msLead" style="margin:0 0 4px"></p>
+      <div id="msBody"></div>
+      <div id="msSum"></div>
+      <details class="minor" id="nextBox"><summary id="nextSum">Επόμενη ηλικία</summary><div id="nextBody"></div></details>
+    </div>
+
+    <div class="card o4" id="whoCard">
+      <h2>Αδρά κινητικά: παράθυρα WHO</h2>
+      <p class="s" style="margin:0 0 8px">Ηλικία κατάκτησης από το 1ο έως το 99ο εκατοστημόριο σε υγιή παιδιά 5 χωρών.</p>
+      <div id="whoSvg"></div>
+      <div id="whoMsg"></div>
+    </div>
+
+    <div class="card o6">
       <details class="minor"><summary>Μέθοδος</summary>
         <p class="s">Τα ορόσημα είναι η αναθεωρημένη λίστα του CDC «Learn the Signs. Act Early.» (2022), σε ελληνική απόδοση. Κάθε ορόσημο μπαίνει στην ηλικία όπου το έχει κατακτήσει τουλάχιστον το 75% των παιδιών, άρα η απουσία ενός ορόσημου είναι ήδη ασυνήθιστη και οδηγεί σε σταθμισμένο έλεγχο, όχι σε διάγνωση. Περίπου το 80% των ορόσημων έχει κανονιστικά δεδομένα. Τα κοινωνικά-συναισθηματικά και τα γνωστικά έχουν τα λιγότερα. Οι λίστες δεν επαναλαμβάνονται: ένα ορόσημο εμφανίζεται μόνο στην ηλικία όπου μπαίνει πρώτη φορά, οπότε σε κάθε επίσκεψη ελέγχονται και όσα προηγούνται.</p>
         <p class="s">Η σελίδα δείχνει την ομάδα της ηλικίας του παιδιού, αφού το παιδί έχει φτάσει σε απόσταση έως 2 εβδομάδων από αυτήν. Για πρόωρα (&lt;37 εβδ.) χρησιμοποιείται η διορθωμένη ηλικία έως τους 24 μήνες χρονολογικής ηλικίας: διορθωμένη = χρονολογική − (40 εβδ. − ηλικία κύησης). Σε πολύ πρόωρα (&lt;32 εβδ.) η τυπική διόρθωση μπορεί να υποεκτιμά την αναμενόμενη ωρίμανση κατά 1–2 μήνες (Goldshtein 2025).</p>
@@ -158,7 +162,7 @@
     </div>
   </section>
 
-  <p class="foot">Μη πιστοποιημένο εργαλείο για υποστήριξη της κλινικής κρίσης. Δεν αντικαθιστά σταθμισμένο αναπτυξιακό έλεγχο. Δεν αποθηκεύει και δεν στέλνει δεδομένα· λειτουργεί και χωρίς σύνδεση. v1.0</p>
+  <p class="foot">Μη πιστοποιημένο εργαλείο για υποστήριξη της κλινικής κρίσης. Δεν αντικαθιστά σταθμισμένο αναπτυξιακό έλεγχο. Δεν αποθηκεύει και δεν στέλνει δεδομένα· λειτουργεί και χωρίς σύνδεση. v1.1</p>
 </main>
 <script>
 /* Ορόσημα CDC «Learn the Signs. Act Early.» 2022 (Zubler et al., Pediatrics 2022, Πίνακες 3–6).
